@@ -1,0 +1,118 @@
+---
+import { faqs, firm } from '../data/firm';
+import LogoPlaceholder from './LogoPlaceholder.astro';
+import PixelArrow from './PixelArrow.astro';
+---
+
+<section id="faq" class="py-16 md:py-24 border-b border-border bg-canvas">
+  <div class="section-container">
+    <p data-reveal class="eyebrow mb-8">09 • QUESTIONS & OFFICE LOCATION</p>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Blue-Topped Support & Boston Map Card -->
+      <div data-reveal style="--reveal-delay: 60ms;" class="lg:col-span-5 space-y-4">
+        <div class="bg-white border border-border rounded-[8px] overflow-hidden shadow-xs">
+          <!-- Royal Blue Header Strip -->
+          <div class="bg-brand text-white p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-brand-ice">
+                DOWNTOWN BOSTON, MA
+              </span>
+              <LogoPlaceholder variant="light" size="sm" />
+            </div>
+            <h3 class="text-[20px] font-medium tracking-[-0.02em] leading-snug">
+              Looking for our office or have a quick question?
+            </h3>
+            <p class="text-[13px] text-white/80 mt-1.5 leading-relaxed">
+              Visit us at {firm.address} or reach out directly during office hours.
+            </p>
+          </div>
+
+          <!-- Mockup Office Location Map -->
+          <div class="p-4 bg-canvas/60 border-b border-border">
+            <a
+              href={firm.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block rounded-[6px] overflow-hidden border border-border group relative"
+              title="Open Meridian Legal Partners in Google Maps"
+            >
+              <img
+                src="/images/mockup/office-map.jpg"
+                alt="Map showing Meridian Legal Partners office at 125 High Street, Suite 1400, Boston, MA"
+                class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+              />
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[9.5px] tracking-wider uppercase bg-ink/85 text-white px-2.5 py-1 rounded-[4px] transition-transform duration-200 group-hover:-translate-y-0.5">
+                OPEN GOOGLE MAPS ↗
+              </span>
+            </a>
+          </div>
+
+          <!-- Direct Action Footer -->
+          <div class="p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">OFFICE HOURS</p>
+              <p class="text-[13px] font-medium text-ink mt-0.5">{firm.hours}</p>
+            </div>
+            <a
+              href="#contact"
+              class="arrow-nudge inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white text-[12.5px] font-medium pl-3.5 pr-2 py-2 rounded-[5px] transition-all duration-200 active:scale-[0.98]"
+            >
+              <span>Contact us</span>
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-[3px] bg-white/15">
+                <PixelArrow size={10} color="#FFFFFF" />
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Clean Expandable FAQ Accordion -->
+      <div data-reveal style="--reveal-delay: 140ms;" class="lg:col-span-7 border-t border-border divide-y divide-border">
+        {faqs.map((faq, idx) => (
+          <div class="faq-item accordion-item" data-open={idx === 0 ? 'true' : 'false'}>
+            <button
+              type="button"
+              class="faq-toggle w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="text-[16px] sm:text-[17px] font-medium tracking-[-0.015em] text-ink group-hover:text-brand transition-colors">
+                {faq.question}
+              </span>
+              <span class="faq-plus shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-[4px] border border-border bg-white text-ink font-mono text-[15px] leading-none transition-transform duration-200">
+                {idx === 0 ? '−' : '+'}
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pb-5 pr-8 text-[14px] leading-[1.65] text-ink-secondary">
+                  {faq.answer}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.faq-item').forEach((item) => {
+    const toggle = item.querySelector<HTMLButtonElement>('.faq-toggle');
+    const symbol = item.querySelector<HTMLElement>('.faq-plus');
+
+    toggle?.addEventListener('click', () => {
+      const willOpen = item.dataset.open !== 'true';
+      document.querySelectorAll<HTMLElement>('.faq-item').forEach((other) => {
+        other.dataset.open = 'false';
+        other.querySelector('.faq-toggle')?.setAttribute('aria-expanded', 'false');
+        const otherSym = other.querySelector<HTMLElement>('.faq-plus');
+        if (otherSym) otherSym.textContent = '+';
+      });
+      item.dataset.open = String(willOpen);
+      toggle.setAttribute('aria-expanded', String(willOpen));
+      if (symbol) symbol.textContent = willOpen ? '−' : '+';
+    });
+  });
+</script>

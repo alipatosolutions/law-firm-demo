@@ -1,0 +1,220 @@
+---
+import { firm, practices } from '../data/firm';
+import PixelArrow from './PixelArrow.astro';
+---
+
+<section id="contact" class="py-16 md:py-24 bg-canvas">
+  <div class="section-container">
+    <p data-reveal class="eyebrow mb-4">10 • START A CONVERSATION</p>
+
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <!-- Left Column: Two-Tone Headline + Trust Assurances + Direct Channels -->
+      <div data-reveal style="--reveal-delay: 60ms;" class="lg:col-span-5 flex flex-col justify-between gap-8">
+        <div>
+          <h2 class="text-[34px] sm:text-[42px] lg:text-[46px] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
+            Tell us what happened.<br />
+            <span class="text-brand">A lawyer replies in a day.</span>
+          </h2>
+          <p class="mt-4 text-[14.5px] leading-[1.6] text-ink-secondary max-w-md">
+            Whether you’re buying property, structuring a business contract, or notarizing an important document — finding the right solution starts with a conversation.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Direct Contact Box -->
+          <div class="bg-white border border-border rounded-[6px] p-4 space-y-2.5 text-[13px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">CALL / SMS</span>
+              <a href={firm.phoneHref} class="font-medium text-ink hover:text-brand transition-colors">
+                {firm.phone}
+              </a>
+            </div>
+            <div class="flex items-center justify-between gap-2 border-t border-border pt-2.5">
+              <span class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">EMAIL</span>
+              <a href={`mailto:${firm.email}`} class="font-medium text-ink hover:text-brand transition-colors truncate">
+                {firm.email}
+              </a>
+            </div>
+            <div class="flex items-center justify-between gap-2 border-t border-border pt-2.5">
+              <span class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">OFFICE</span>
+              <a
+                href={firm.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-brand hover:underline"
+              >
+                {firm.cityRegion} ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- 3 Assurance Items -->
+          <div class="divide-y divide-border border-y border-border">
+            <div class="py-3 flex items-center gap-3 text-[13px] text-ink-secondary">
+              <span class="w-5 h-5 rounded-[3px] bg-surface border border-border inline-flex items-center justify-center font-mono text-[10px] text-brand font-semibold">01</span>
+              <span>Reviewed directly by Senior Partners in Boston</span>
+            </div>
+            <div class="py-3 flex items-center gap-3 text-[13px] text-ink-secondary">
+              <span class="w-5 h-5 rounded-[3px] bg-surface border border-border inline-flex items-center justify-center font-mono text-[10px] text-brand font-semibold">02</span>
+              <span>Strictly confidential and professionally privileged</span>
+            </div>
+            <div class="py-3 flex items-center gap-3 text-[13px] text-ink-secondary">
+              <span class="w-5 h-5 rounded-[3px] bg-surface border border-border inline-flex items-center justify-center font-mono text-[10px] text-brand font-semibold">03</span>
+              <span>Clear scope & upfront fees before any commitment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Structured Consultation Form Card (Exact Reference Match) -->
+      <div data-reveal="scale" style="--reveal-delay: 140ms;" class="lg:col-span-7 bg-white border border-border rounded-[8px] p-6 sm:p-8 shadow-xs">
+        <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-border">
+          <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted">
+            MATTER INTAKE • CONFIDENTIAL
+          </span>
+          <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-brand font-semibold">
+            CLEAR COUNSEL.
+          </span>
+        </div>
+
+        <form id="consultation-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted mb-1.5">
+                FULL NAME *
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                placeholder="Alex Morgan"
+                class="w-full bg-surface/80 focus:bg-white border border-border focus:border-brand rounded-[5px] px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="contact-phone" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted mb-1.5">
+                PHONE OR EMAIL *
+              </label>
+              <input
+                id="contact-phone"
+                name="contact"
+                type="text"
+                required
+                placeholder="(617) 555-0100 or name@example.com"
+                class="w-full bg-surface/80 focus:bg-white border border-border focus:border-brand rounded-[5px] px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-practice" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted mb-1.5">
+              PRACTICE AREA
+            </label>
+            <select
+              id="contact-practice"
+              name="practice"
+              class="w-full bg-surface/80 focus:bg-white border border-border focus:border-brand rounded-[5px] px-3.5 py-2.5 text-[14px] text-ink focus:outline-none transition-colors"
+            >
+              {practices.map((p) => (
+                <option value={p.title}>{p.title}</option>
+              ))}
+              <option value="General Legal Inquiry">General Legal Inquiry</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted mb-1.5">
+              TELL US ABOUT YOUR MATTER *
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Briefly describe your property transaction, business contract, notarial need, or legal question..."
+              class="w-full bg-surface/80 focus:bg-white border border-border focus:border-brand rounded-[5px] px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted focus:outline-none transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-[11.5px] leading-[1.45] text-ink-muted max-w-sm">
+              Submitting this form initiates a confidential inquiry and does not by itself establish a formal attorney-client engagement until confirmed in writing.
+            </p>
+
+            <button
+              type="submit"
+              class="arrow-nudge shrink-0 inline-flex items-center justify-center gap-2.5 bg-brand hover:bg-brand-hover text-white text-[13.5px] font-medium pl-5 pr-3 py-3 rounded-[5px] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+            >
+              <span>Send to a lawyer</span>
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-white/15">
+                <PixelArrow size={12} color="#FFFFFF" />
+              </span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation State -->
+        <div id="consultation-success" class="hidden mt-5 p-5 rounded-[6px] bg-brand-tint border border-brand/25">
+          <p class="font-mono text-[10px] tracking-widest uppercase text-brand font-semibold mb-1">
+            INQUIRY PREPARED • MERIDIAN LEGAL PARTNERS
+          </p>
+          <p class="text-[14px] font-medium text-ink">
+            Thank you, <span id="confirm-name">client</span>. Your consultation brief has been logged for review by a Senior Partner.
+          </p>
+          <p class="text-[13px] text-ink-secondary mt-1.5">
+            Want an immediate channel? Send this brief directly via email or call us at <a href={firm.phoneHref} class="text-brand font-medium underline">{firm.phoneLocal}</a>.
+          </p>
+          <div class="mt-3.5 flex flex-wrap gap-2.5">
+            <a
+              id="confirm-mailto-link"
+              href={`mailto:${firm.email}`}
+              class="inline-flex items-center gap-2 bg-brand text-white text-[12px] font-medium px-3.5 py-2 rounded-[4px] hover:bg-brand-hover transition-colors"
+            >
+              Open in Email App ↗
+            </a>
+            <a
+              href={firm.phoneHref}
+              class="inline-flex items-center gap-2 bg-white border border-border text-ink text-[12px] font-medium px-3.5 py-2 rounded-[4px] hover:border-brand/40 transition-colors"
+            >
+              Call Office ({firm.phoneLocal})
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ firmEmail: firm.email }}>
+  const form = document.getElementById('consultation-form');
+  const successBox = document.getElementById('consultation-success');
+  const confirmName = document.getElementById('confirm-name');
+  const mailtoLink = document.getElementById('confirm-mailto-link');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const contact = String(data.get('contact') || '').trim();
+    const practice = String(data.get('practice') || '').trim();
+    const message = String(data.get('message') || '').trim();
+
+    if (confirmName) confirmName.textContent = name || 'there';
+
+    const subject = encodeURIComponent(`[MLP Consultation] ${practice} — ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nContact: ${contact}\nPractice Area: ${practice}\n\nLegal Concern:\n${message}`
+    );
+    if (mailtoLink) {
+      mailtoLink.setAttribute('href', `mailto:${firmEmail}?subject=${subject}&body=${body}`);
+    }
+
+    successBox?.classList.remove('hidden');
+    successBox?.classList.remove('panel-enter');
+    void successBox?.offsetWidth;
+    successBox?.classList.add('panel-enter');
+    successBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>

@@ -1,0 +1,162 @@
+---
+import { testimonials } from '../data/firm';
+import DotMatrixText from './DotMatrixText.astro';
+import PixelArrow from './PixelArrow.astro';
+---
+
+<section id="testimonials" class="py-16 md:py-24 border-b border-border bg-canvas">
+  <div class="section-container">
+    <!-- Top Row: Headline + Giant Dot-Matrix 4.9 Rating -->
+    <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="eyebrow mb-3">06 • CLIENT PERSPECTIVES</p>
+        <h2 class="text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
+          Clients on working with<br />
+          a firm that answers.
+        </h2>
+      </div>
+
+      <div class="sm:text-right shrink-0">
+        <div class="w-[155px] sm:w-[190px] sm:ml-auto bg-surface border border-border rounded-[6px] p-3">
+          <DotMatrixText text="4.9" color="#12141A" dotOpacity={0.78} bgOpacity={0.08} />
+        </div>
+        <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted mt-2">
+          CLIENT SATISFACTION • BOSTON, MA
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Split Testimonial Box (Exact Reference Structure) -->
+    <div data-reveal="scale" style="--reveal-delay: 80ms;" class="grid lg:grid-cols-12 border border-border rounded-[8px] overflow-hidden bg-surface/65">
+      <!-- Left Column: Selectable Matter Category Tabs -->
+      <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between">
+        <div class="divide-y divide-border">
+          {testimonials.map((t, idx) => (
+            <button
+              type="button"
+              data-testimonial-tab={t.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class={`testimonial-tab-btn arrow-nudge w-full text-left px-5 py-4 transition-all duration-200 cursor-pointer relative flex items-center justify-between gap-3 ${
+                idx === 0 ? 'bg-white' : 'bg-transparent hover:bg-white/60'
+              }`}
+            >
+              <span
+                class={`testimonial-bar absolute left-0 top-0 bottom-0 w-[3px] transition-all duration-300 ${
+                  idx === 0 ? 'bg-brand scale-y-100' : 'bg-transparent scale-y-0'
+                }`}
+              ></span>
+              <div>
+                <span class="font-mono text-[10px] tracking-[0.12em] text-brand block mb-0.5">
+                  {t.index} • {t.category}
+                </span>
+                <span class="text-[13px] font-medium text-ink">{t.author}</span>
+              </div>
+              <PixelArrow size={11} color="#848894" />
+            </button>
+          ))}
+        </div>
+
+        <div class="p-5 border-t border-border bg-canvas/50">
+          <p class="text-[11.5px] leading-[1.5] text-ink-muted">
+            Illustrative client feedback reflecting our core practice areas. Prior outcomes do not guarantee a similar result in future matters.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Active Quote Display -->
+      <div class="lg:col-span-8 bg-white p-6 sm:p-10 flex flex-col justify-between min-h-[320px]">
+        {testimonials.map((t, idx) => (
+          <div
+            data-testimonial-panel={t.id}
+            class={`testimonial-panel flex flex-col justify-between h-full ${
+              idx === 0 ? 'flex' : 'hidden'
+            }`}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-border">
+                <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted">
+                  CASE {t.index} • CLIENT STATEMENT
+                </span>
+                <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-brand">
+                  {t.category}
+                </span>
+              </div>
+
+              <blockquote class="text-[20px] sm:text-[24px] font-medium leading-[1.35] tracking-[-0.02em] text-ink">
+                “{t.quote}”
+              </blockquote>
+
+              <div class="mt-5 inline-flex items-center gap-2 bg-brand-tint border border-brand/20 text-brand px-3 py-1.5 rounded-[4px] text-[12.5px] font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                <span>{t.highlight}</span>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-[5px] bg-brand-navy text-white font-mono text-[12px] font-semibold">
+                  {t.initials}
+                </span>
+                <div>
+                  <p class="text-[14px] font-semibold text-ink">{t.author}</p>
+                  <p class="text-[12px] text-ink-secondary">{t.role}</p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="next-testimonial-btn arrow-nudge inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.1em] uppercase px-3 py-2 rounded-[4px] border border-border bg-canvas hover:bg-surface text-ink transition-all duration-200 active:scale-[0.98] cursor-pointer"
+              >
+                <span>Next testimonial</span>
+                <PixelArrow size={10} color="#12141A" />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.testimonial-tab-btn'));
+  const tPanels = Array.from(document.querySelectorAll<HTMLElement>('.testimonial-panel'));
+  const ids = tBtns.map((b) => b.dataset.testimonialTab || '');
+  let currentIdx = 0;
+
+  function activateTestimonial(index: number) {
+    currentIdx = ((index % ids.length) + ids.length) % ids.length;
+    const activeId = ids[currentIdx];
+
+    tBtns.forEach((b) => {
+      const isMatch = b.dataset.testimonialTab === activeId;
+      b.setAttribute('aria-pressed', String(isMatch));
+      b.classList.toggle('bg-white', isMatch);
+      b.classList.toggle('bg-transparent', !isMatch);
+      const bar = b.querySelector('.testimonial-bar');
+      bar?.classList.toggle('bg-brand', isMatch);
+      bar?.classList.toggle('scale-y-100', isMatch);
+      bar?.classList.toggle('bg-transparent', !isMatch);
+      bar?.classList.toggle('scale-y-0', !isMatch);
+    });
+
+    tPanels.forEach((p) => {
+      const isMatch = p.dataset.testimonialPanel === activeId;
+      p.classList.toggle('hidden', !isMatch);
+      p.classList.toggle('flex', isMatch);
+      if (isMatch) {
+        p.classList.remove('panel-enter');
+        void p.offsetWidth;
+        p.classList.add('panel-enter');
+      }
+    });
+  }
+
+  tBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTestimonial(idx));
+  });
+
+  document.querySelectorAll('.next-testimonial-btn').forEach((btn) => {
+    btn.addEventListener('click', () => activateTestimonial(currentIdx + 1));
+  });
+</script>

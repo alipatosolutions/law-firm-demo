@@ -1,0 +1,29 @@
+---
+interface Props {
+  color?: string;
+  size?: number;
+  class?: string;
+}
+
+const { color = 'currentColor', size = 14, class: className = '' } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 15 15"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-hidden="true"
+>
+  <!-- Crisp pixel-dot right arrow motif inspired by the reference design -->
+  <rect x="6" y="1.5" width="2.2" height="2.2" fill={color} />
+  <rect x="9" y="4" width="2.2" height="2.2" fill={color} />
+  <rect x="1.5" y="6.4" width="2.2" height="2.2" fill={color} />
+  <rect x="5" y="6.4" width="2.2" height="2.2" fill={color} />
+  <rect x="8.5" y="6.4" width="2.2" height="2.2" fill={color} />
+  <rect x="11.5" y="6.4" width="2.2" height="2.2" fill={color} />
+  <rect x="9" y="8.8" width="2.2" height="2.2" fill={color} />
+  <rect x="6" y="11.3" width="2.2" height="2.2" fill={color} />
+</svg>

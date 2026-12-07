@@ -1,0 +1,130 @@
+---
+import { firm } from '../data/firm';
+import LogoPlaceholder from './LogoPlaceholder.astro';
+import PixelArrow from './PixelArrow.astro';
+
+const navLinks = [
+  { label: 'Practices', href: '#practices' },
+  { label: 'Team', href: '#team' },
+  { label: 'Results', href: '#results' },
+  { label: 'Insights', href: '#insights' },
+  { label: 'About', href: '#about' },
+];
+---
+
+<header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border">
+  <div class="section-container h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <!-- Brand Logo Placeholder -->
+    <a href="#" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 transition-opacity hover:opacity-90" aria-label="Home">
+      <LogoPlaceholder variant="brand" size="md" />
+    </a>
+
+    <!-- Center Pill Navigation -->
+    <nav class="hidden md:flex items-center gap-1 bg-canvas/90 border border-border px-1.5 py-1 rounded-[6px] shrink-0" aria-label="Primary">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-nav-link={link.href.slice(1)}
+          class="nav-pill-link px-3 py-1.5 text-[13px] font-medium text-ink-secondary hover:text-ink hover:bg-white rounded-[4px] transition-all duration-200"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right CTA + Mobile Toggle -->
+    <div class="flex items-center gap-2 shrink-0">
+      <a
+        href="#contact"
+        class="arrow-nudge inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white text-[12.5px] sm:text-[13px] font-medium pl-3 sm:pl-3.5 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-[5px] transition-all duration-200 active:scale-[0.98] shadow-xs whitespace-nowrap"
+      >
+        <span class="hidden sm:inline">Book a consultation</span>
+        <span class="sm:hidden">Consult</span>
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-white/15 shrink-0">
+          <PixelArrow size={12} color="#FFFFFF" />
+        </span>
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-[5px] border border-border bg-canvas text-ink shrink-0 transition-colors hover:bg-surface active:scale-95"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown (Smooth Grid Collapse) -->
+  <div id="mobile-menu" data-open="false" class="mobile-menu-panel md:hidden border-t border-transparent data-[open=true]:border-border bg-white">
+    <div class="mobile-menu-inner">
+      <div class="px-5 py-4 space-y-1">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="mobile-nav-link block py-2.5 px-3 text-[14px] font-medium text-ink-secondary hover:text-ink hover:bg-canvas rounded-[5px] transition-colors"
+          >
+            {link.label}
+          </a>
+        ))}
+        <div class="pt-3 mt-2 border-t border-border flex flex-col gap-1.5 text-[12px] text-ink-secondary font-mono">
+          <a href={firm.phoneHref} class="hover:text-brand transition-colors">{firm.phoneLocal}</a>
+          <span>{firm.hours}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const isOpen = menu?.dataset.open === 'true';
+    const nextOpen = !isOpen;
+    if (menu) menu.dataset.open = String(nextOpen);
+    btn.setAttribute('aria-expanded', String(nextOpen));
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (menu) menu.dataset.open = 'false';
+      btn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Active nav link highlight on scroll
+  const navPillLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-pill-link'));
+  const observedSections = navPillLinks
+    .map((link) => {
+      const id = link.dataset.navLink || '';
+      const section = document.getElementById(id);
+      return section ? { id, section, link } : null;
+    })
+    .filter((item): item is { id: string; section: HTMLElement; link: HTMLAnchorElement } => Boolean(item));
+
+  if ('IntersectionObserver' in window && observedSections.length > 0) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+            navPillLinks.forEach((link) => {
+              const isActive = link.dataset.navLink === activeId;
+              link.classList.toggle('bg-white', isActive);
+              link.classList.toggle('text-ink', isActive);
+              link.classList.toggle('shadow-2xs', isActive);
+              link.classList.toggle('text-ink-secondary', !isActive);
+            });
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    observedSections.forEach(({ section }) => sectionObserver.observe(section));
+  }
+</script>

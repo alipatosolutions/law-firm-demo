@@ -1,0 +1,141 @@
+---
+import { practices } from '../data/firm';
+import PixelArrow from './PixelArrow.astro';
+---
+
+<section id="practices" class="py-16 md:py-24 border-b border-border bg-canvas">
+  <div class="section-container">
+    <!-- Header -->
+    <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="eyebrow mb-3">03 • PRACTICE AREAS</p>
+        <h2 class="text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
+          Five practices. One<br />
+          CLEAR-driven standard.
+        </h2>
+      </div>
+      <a
+        href="#contact"
+        class="arrow-nudge self-start md:self-auto inline-flex items-center gap-2.5 text-[13px] font-medium text-ink hover:text-brand transition-colors group"
+      >
+        <span>Discuss your matter</span>
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-[4px] bg-brand text-white group-hover:bg-brand-hover transition-colors">
+          <PixelArrow size={12} color="#FFFFFF" />
+        </span>
+      </a>
+    </div>
+
+    <!-- Clean Horizontal Expandable Rows (Matches Reference List) -->
+    <div class="border-y border-border divide-y divide-border">
+      {practices.map((practice, idx) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${idx * 55}ms;`}
+          class="practice-row accordion-item group"
+          data-open={idx === 0 ? 'true' : 'false'}
+        >
+          <button
+            type="button"
+            class="practice-toggle w-full py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-surface/55 px-3 -mx-3 rounded-[6px] transition-colors"
+            aria-expanded={idx === 0 ? 'true' : 'false'}
+          >
+            <div class="flex items-center gap-4 min-w-0">
+              <span class="font-mono text-[11px] text-ink-muted shrink-0">0{idx + 1}</span>
+              <span class="text-[19px] sm:text-[22px] font-medium tracking-[-0.02em] text-ink group-hover:text-brand transition-colors truncate">
+                {practice.title}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-5 shrink-0">
+              <span class="hidden md:inline-block font-mono text-[10px] tracking-[0.12em] uppercase text-brand">
+                {practice.meta}
+              </span>
+              <span class="practice-arrow inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-border bg-white group-hover:border-brand/40 transition-all duration-300">
+                <PixelArrow size={12} color="#12141A" />
+              </span>
+            </div>
+          </button>
+
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="pb-7 pt-1 pl-0 sm:pl-9 pr-2 grid md:grid-cols-12 gap-6">
+                <div class="md:col-span-5">
+                  <p class="text-[14px] leading-[1.6] text-ink-secondary">
+                    {practice.summary}
+                  </p>
+                  <button
+                    type="button"
+                    data-inquire-practice={practice.title}
+                    class="inquire-practice-btn arrow-nudge mt-4 inline-flex items-center gap-2 text-[12.5px] font-medium text-brand hover:text-brand-hover cursor-pointer transition-colors"
+                  >
+                    <span>Inquire about {practice.title}</span>
+                    <PixelArrow size={11} color="#1842D6" />
+                  </button>
+                </div>
+                <div class="md:col-span-7 bg-white border border-border rounded-[6px] p-4 sm:p-5">
+                  <p class="eyebrow mb-3">WHAT WE HANDLE</p>
+                  <ul class="grid sm:grid-cols-2 gap-2.5">
+                    {practice.deliverables.map((item) => (
+                      <li class="flex items-start gap-2 text-[13px] leading-[1.45] text-ink">
+                        <span class="w-1.5 h-1.5 rounded-[1px] bg-brand mt-1.5 shrink-0"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.practice-row').forEach((row) => {
+    const toggle = row.querySelector<HTMLButtonElement>('.practice-toggle');
+    const arrow = row.querySelector<HTMLElement>('.practice-arrow');
+
+    const syncArrow = () => {
+      const open = row.dataset.open === 'true';
+      if (arrow) {
+        arrow.style.transform = open ? 'rotate(90deg)' : 'rotate(0deg)';
+      }
+      toggle?.setAttribute('aria-expanded', String(open));
+    };
+    syncArrow();
+
+    toggle?.addEventListener('click', () => {
+      const willOpen = row.dataset.open !== 'true';
+      document.querySelectorAll<HTMLElement>('.practice-row').forEach((other) => {
+        other.dataset.open = 'false';
+        const otherArrow = other.querySelector<HTMLElement>('.practice-arrow');
+        if (otherArrow) otherArrow.style.transform = 'rotate(0deg)';
+        other.querySelector('.practice-toggle')?.setAttribute('aria-expanded', 'false');
+      });
+      row.dataset.open = String(willOpen);
+      syncArrow();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.inquire-practice-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const practiceName = btn.dataset.inquirePractice || '';
+      const select = document.getElementById('contact-practice') as HTMLSelectElement | null;
+      const msg = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+      if (select) {
+        for (const opt of Array.from(select.options)) {
+          if (opt.value.toLowerCase().includes(practiceName.toLowerCase().split(' ')[0])) {
+            select.value = opt.value;
+            break;
+          }
+        }
+      }
+      if (msg && !msg.value.trim()) {
+        msg.value = `Hello Meridian Legal Partners, I would like to inquire about ${practiceName}.`;
+      }
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>

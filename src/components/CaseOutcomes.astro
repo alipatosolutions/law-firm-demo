@@ -1,0 +1,58 @@
+---
+import { caseOutcomes } from '../data/firm';
+import PixelArrow from './PixelArrow.astro';
+---
+
+<section id="results" class="py-16 md:py-24 border-b border-border bg-canvas">
+  <div class="section-container">
+    <!-- Header -->
+    <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="eyebrow mb-3">05 • REPRESENTATIVE MATTERS</p>
+        <h2 class="text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
+          Outcomes, not hours.
+        </h2>
+      </div>
+      <a
+        href="#contact"
+        class="arrow-nudge self-start md:self-auto inline-flex items-center gap-2.5 text-[13px] font-medium text-ink hover:text-brand transition-colors group"
+      >
+        <span>Request a case assessment</span>
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-[4px] bg-brand text-white group-hover:bg-brand-hover transition-colors">
+          <PixelArrow size={12} color="#FFFFFF" />
+        </span>
+      </a>
+    </div>
+
+    <!-- 3-Column Photo Outcome Cards (Exact Reference Rhythm) -->
+    <div class="grid md:grid-cols-3 gap-6">
+      {caseOutcomes.map((item, idx) => (
+        <article data-reveal style={`--reveal-delay: ${idx * 90}ms;`} class="group flex flex-col">
+          <div class="relative aspect-[4/3] rounded-[8px] overflow-hidden border border-border bg-surface mb-4 transition-shadow duration-300 group-hover:shadow-md">
+            <img
+              src={item.image}
+              alt={item.metric}
+              class="w-full h-full object-cover object-center group-hover:scale-[1.035] transition-transform duration-700 ease-out"
+              loading="lazy"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent px-3.5 py-2.5">
+              <span class="font-mono text-[9.5px] tracking-[0.12em] uppercase text-white/90">
+                {item.caption}
+              </span>
+            </div>
+          </div>
+
+          <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-brand mb-1.5">
+            {item.tag}
+          </p>
+          <h3 class="text-[22px] font-medium tracking-[-0.025em] text-ink mb-1.5">
+            {item.metric}
+          </h3>
+          <p class="text-[13.5px] leading-[1.55] text-ink-secondary">
+            {item.summary}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

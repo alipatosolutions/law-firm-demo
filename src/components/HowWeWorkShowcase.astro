@@ -1,0 +1,189 @@
+---
+import { reviewTabs } from '../data/firm';
+import PixelArrow from './PixelArrow.astro';
+---
+
+<section id="how-we-work" class="py-16 md:py-24 border-b border-border bg-canvas">
+  <div class="section-container">
+    <!-- Section Header -->
+    <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
+      <div>
+        <p class="eyebrow mb-3">01 • HOW WE ADVISE</p>
+        <h2 class="text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
+          Watch how we review a matter.<br />
+          <span class="text-brand">Every document, every risk.</span>
+        </h2>
+      </div>
+      <a
+        href="#process"
+        class="arrow-nudge self-start md:self-auto inline-flex items-center gap-2.5 text-[13px] font-medium text-ink hover:text-brand transition-colors group"
+      >
+        <span>How we work</span>
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-[4px] bg-brand text-white group-hover:bg-brand-hover transition-colors">
+          <PixelArrow size={12} color="#FFFFFF" />
+        </span>
+      </a>
+    </div>
+
+    <!-- Split Interactive Showcase -->
+    <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <!-- Left Column: Interactive Step Tabs -->
+      <div data-reveal style="--reveal-delay: 80ms;" class="lg:col-span-5 flex flex-col justify-center divide-y divide-border border-y border-border">
+        {reviewTabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-review-tab={tab.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`review-tab-btn text-left p-5 sm:p-6 transition-all duration-200 cursor-pointer relative ${
+              idx === 0 ? 'bg-surface' : 'bg-transparent hover:bg-surface/60'
+            }`}
+          >
+            <span
+              class={`review-tab-bar absolute left-0 top-0 bottom-0 w-[3px] transition-all duration-300 ${
+                idx === 0 ? 'bg-brand scale-y-100' : 'bg-transparent scale-y-0'
+              }`}
+            ></span>
+            <span class="eyebrow block mb-2">{tab.step}</span>
+            <h3 class="text-[17px] sm:text-[18px] font-medium tracking-[-0.02em] text-ink mb-1.5">
+              {tab.title}
+            </h3>
+            <p class="text-[13.5px] leading-[1.55] text-ink-secondary">
+              {tab.description}
+            </p>
+          </button>
+        ))}
+      </div>
+
+      <!-- Right Column: Layered Document Preview Stage -->
+      <div data-reveal="scale" style="--reveal-delay: 160ms;" class="lg:col-span-7 bg-surface border border-border rounded-[8px] p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <!-- Top Stage Meta -->
+        <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-border/80 font-mono text-[10px] tracking-[0.1em] uppercase text-ink-muted">
+          <span id="stage-doc-ref" class="transition-opacity duration-200">{reviewTabs[0].docRef}</span>
+          <span id="stage-doc-date" class="transition-opacity duration-200">{reviewTabs[0].docDate}</span>
+        </div>
+
+        <!-- Layered Paper Document Stack -->
+        <div class="relative mx-auto w-full max-w-[500px] my-auto">
+          <!-- Back decorative sheet 2 -->
+          <div id="doc-sheet-2" class="doc-sheet-back-2 hidden sm:block absolute -left-4 top-4 bottom-2 w-full bg-white/60 border border-border rounded-[6px] -rotate-2 pointer-events-none"></div>
+          <!-- Back decorative sheet 1 -->
+          <div id="doc-sheet-1" class="doc-sheet-back-1 hidden sm:block absolute -right-2 top-2 bottom-1 w-full bg-white/80 border border-border rounded-[6px] rotate-1 pointer-events-none"></div>
+
+          <!-- Active Interactive Document Card -->
+          {reviewTabs.map((tab, idx) => (
+            <div
+              data-review-panel={tab.id}
+              class={`review-panel relative bg-white border border-border-strong rounded-[6px] p-5 sm:p-6 shadow-md ${
+                idx === 0 ? 'block' : 'hidden'
+              }`}
+            >
+              <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-border">
+                <div>
+                  <span class="font-mono text-[10px] tracking-widest text-brand uppercase font-semibold block mb-1">
+                    MERIDIAN LEGAL PARTNERS • MEMO
+                  </span>
+                  <h4 class="text-[16px] font-semibold tracking-[-0.02em] text-ink">
+                    {tab.docTitle}
+                  </h4>
+                </div>
+                <span class="shrink-0 font-mono text-[9px] tracking-wider uppercase px-2 py-1 rounded bg-brand-tint text-brand font-semibold">
+                  {tab.badge}
+                </span>
+              </div>
+
+              <div class="space-y-3">
+                {tab.clauses.map((clause) => {
+                  const pillStyles =
+                    clause.tone === 'amber'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200'
+                      : clause.tone === 'emerald'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : 'bg-brand-tint text-brand border-brand/20';
+                  return (
+                    <div class="p-3 rounded-[5px] bg-canvas/70 border border-border/80">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-mono text-[10px] font-semibold tracking-wider text-ink">
+                          {clause.code}
+                        </span>
+                        <span class={`font-mono text-[9px] font-semibold px-1.5 py-0.5 rounded border ${pillStyles}`}>
+                          {clause.status}
+                        </span>
+                      </div>
+                      <p class="text-[12.5px] leading-[1.5] text-ink-secondary">
+                        {clause.text}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-border flex items-center justify-between font-mono text-[10px] text-ink-muted">
+                <span>REVIEWED BY SENIOR COUNSEL</span>
+                <span class="text-brand font-medium">CLEAR COUNSEL.</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Bottom subtle accent rule matching reference -->
+        <div class="mt-6 h-[2px] w-full bg-border overflow-hidden rounded-full">
+          <div id="review-progress-bar" class="h-full bg-brand transition-all duration-300" style="width: 33.33%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('.review-tab-btn');
+  const panels = document.querySelectorAll<HTMLElement>('.review-panel');
+  const docRefEl = document.getElementById('stage-doc-ref');
+  const docDateEl = document.getElementById('stage-doc-date');
+  const progressBar = document.getElementById('review-progress-bar');
+  const sheet1 = document.getElementById('doc-sheet-1');
+  const sheet2 = document.getElementById('doc-sheet-2');
+
+  const metaMap: Record<string, { ref: string; date: string; pct: string; r1: string; r2: string }> = {
+    property: { ref: 'MLP-RE-2026 • REAL ESTATE DUE DILIGENCE', date: 'SUFFOLK COUNTY REGISTRY CHECK', pct: '33.33%', r1: 'rotate(1deg)', r2: 'rotate(-2deg)' },
+    business: { ref: 'MLP-BC-2026 • BUSINESS & CONTRACT REVIEW', date: 'COMMERCIAL ADVISORY', pct: '66.66%', r1: 'rotate(2.2deg) translateY(-2px)', r2: 'rotate(-1.2deg) translateX(3px)' },
+    notarial: { ref: 'MLP-NT-2026 • NOTARIAL EXECUTION', date: '125 HIGH ST, SUITE 1400', pct: '100%', r1: 'rotate(0.6deg) translateY(-3px)', r2: 'rotate(-2.8deg) translateX(-2px)' },
+  };
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.reviewTab || 'property';
+
+      tabBtns.forEach((b) => {
+        const active = b.dataset.reviewTab === targetId;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-surface', active);
+        b.classList.toggle('bg-transparent', !active);
+        const bar = b.querySelector('.review-tab-bar');
+        bar?.classList.toggle('bg-brand', active);
+        bar?.classList.toggle('scale-y-100', active);
+        bar?.classList.toggle('bg-transparent', !active);
+        bar?.classList.toggle('scale-y-0', !active);
+      });
+
+      panels.forEach((p) => {
+        const active = p.dataset.reviewPanel === targetId;
+        p.classList.toggle('hidden', !active);
+        p.classList.toggle('block', active);
+        if (active) {
+          p.classList.remove('panel-enter');
+          void p.offsetWidth;
+          p.classList.add('panel-enter');
+        }
+      });
+
+      const meta = metaMap[targetId];
+      if (meta) {
+        if (docRefEl) docRefEl.textContent = meta.ref;
+        if (docDateEl) docDateEl.textContent = meta.date;
+        if (progressBar) progressBar.style.width = meta.pct;
+        if (sheet1) sheet1.style.transform = meta.r1;
+        if (sheet2) sheet2.style.transform = meta.r2;
+      }
+    });
+  });
+</script>

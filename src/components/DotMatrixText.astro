@@ -1,0 +1,90 @@
+---
+interface Props {
+  text: string;
+  color?: string;
+  dotOpacity?: number;
+  bgOpacity?: number;
+  class?: string;
+}
+
+const {
+  text,
+  color = '#FFFFFF',
+  dotOpacity = 0.24,
+  bgOpacity = 0.06,
+  class: className = '',
+} = Astro.props;
+
+// Clean 5x7 pixel bitmap font for crisp architectural dot-matrix display text
+const glyphs: Record<string, string[]> = {
+  'y': ['00000', '00000', '10001', '10001', '01111', '00001', '01110'],
+  's': ['00000', '00000', '01111', '10000', '01110', '00001', '11110'],
+  'p': ['00000', '00000', '11110', '10001', '11110', '10000', '10000'],
+  'o': ['00000', '00000', '01110', '10001', '10001', '10001', '01110'],
+  'l': ['01100', '00100', '00100', '00100', '00100', '00100', '01110'],
+  'u': ['00000', '00000', '10001', '10001', '10001', '10001', '01111'],
+  't': ['00100', '00100', '11111', '00100', '00100', '00101', '00010'],
+  'i': ['00100', '00000', '01100', '00100', '00100', '00100', '01110'],
+  'n': ['00000', '00000', '11110', '10001', '10001', '10001', '10001'],
+  'v': ['00000', '00000', '10001', '10001', '10001', '01010', '00100'],
+  'e': ['00000', '00000', '01110', '10001', '11111', '10000', '01111'],
+  'w': ['00000', '00000', '10001', '10001', '10101', '10101', '01010'],
+  'r': ['00000', '00000', '10110', '11001', '10000', '10000', '10000'],
+  'd': ['00001', '00001', '01111', '10001', '10001', '10001', '01111'],
+  'a': ['00000', '00000', '01110', '00001', '01111', '10001', '01111'],
+  '.': ['000', '000', '000', '000', '000', '110', '110'],
+  ' ': ['00', '00', '00', '00', '00', '00', '00'],
+  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  '9': ['01110', '10001', '10001', '01111', '00001', '10001', '01110'],
+  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  '0': ['01110', '10011', '10101', '10101', '11001', '10001', '01110'],
+};
+
+const chars = text.toLowerCase().split('');
+const gridRows = 7;
+const colsPerChar: number[] = [];
+const matrix: boolean[][] = Array.from({ length: gridRows }, () => []);
+
+chars.forEach((ch, idx) => {
+  const g = glyphs[ch] ?? glyphs[' '];
+  const w = g[0].length;
+  colsPerChar.push(w);
+  for (let r = 0; r < gridRows; r++) {
+    for (let c = 0; c < w; c++) {
+      matrix[r].push(g[r][c] === '1');
+    }
+    if (idx < chars.length - 1) {
+      matrix[r].push(false);
+    }
+  }
+});
+
+const totalCols = matrix[0]?.length ?? 1;
+const step = 12;
+const dotSize = 8;
+const width = totalCols * step;
+const height = gridRows * step;
+---
+
+<svg
+  viewBox={`0 0 ${width} ${height}`}
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={`w-full h-auto select-none ${className}`}
+  role="img"
+  aria-label={text}
+>
+  {matrix.map((row, r) =>
+    row.map((on, c) => (
+      <rect
+        x={c * step + 2}
+        y={r * step + 2}
+        width={dotSize}
+        height={dotSize}
+        rx="1"
+        fill={color}
+        fill-opacity={on ? dotOpacity : bgOpacity}
+      />
+    ))
+  )}
+</svg>

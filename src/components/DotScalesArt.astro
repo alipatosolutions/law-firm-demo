@@ -1,0 +1,110 @@
+---
+// Mathematical dot-matrix Scales of Justice SVG matching the reference hero's pixel-art centerpiece
+const pixels: Array<[number, number, number]> = [];
+
+// Helper to add a rectangular block of dots (col, row, opacity)
+const addDot = (c: number, r: number, o = 0.85) => pixels.push([c, r, o]);
+
+// Top finial
+addDot(20, 1, 0.95);
+addDot(19, 2, 0.7); addDot(20, 2, 1); addDot(21, 2, 0.7);
+addDot(20, 3, 0.95);
+
+// Central vertical pillar
+for (let r = 4; r <= 27; r++) {
+  addDot(20, r, r % 2 === 0 ? 0.95 : 0.7);
+}
+// Subtle side pillar reinforcement near base
+for (let r = 24; r <= 27; r++) {
+  addDot(19, r, 0.55);
+  addDot(21, r, 0.55);
+}
+
+// Pedestal base (stepped architectural base)
+for (let c = 16; c <= 24; c++) addDot(c, 28, 0.8);
+for (let c = 14; c <= 26; c++) addDot(c, 29, 0.95);
+for (let c = 13; c <= 27; c++) addDot(c, 30, 0.5);
+
+// Crossbeam (balance arm) with slight decorative curve
+for (let c = 7; c <= 33; c++) {
+  const row = c === 20 ? 5 : c >= 17 && c <= 23 ? 6 : 7;
+  addDot(c, row, c === 7 || c === 33 || c === 20 ? 1 : 0.85);
+}
+// Decorative arm end caps
+addDot(6, 7, 0.6); addDot(7, 8, 0.9);
+addDot(34, 7, 0.6); addDot(33, 8, 0.9);
+
+// Left chains (hanging from col 7, row 8 down to pan at row 18)
+for (let i = 1; i <= 9; i++) {
+  const leftC = Math.round(7 - i * 0.55);
+  const rightC = Math.round(7 + i * 0.55);
+  addDot(leftC, 8 + i, 0.62);
+  addDot(rightC, 8 + i, 0.62);
+  if (i % 3 === 0) addDot(7, 8 + i, 0.3);
+}
+
+// Left weighing pan (curved bowl at rows 18-20, cols 2..12)
+for (let c = 2; c <= 12; c++) addDot(c, 18, 0.95);
+for (let c = 3; c <= 11; c++) addDot(c, 19, 0.8);
+for (let c = 5; c <= 9; c++) addDot(c, 20, 0.55);
+
+// Right chains (hanging from col 33, row 8 down to pan at row 18)
+for (let i = 1; i <= 9; i++) {
+  const leftC = Math.round(33 - i * 0.55);
+  const rightC = Math.round(33 + i * 0.55);
+  addDot(leftC, 8 + i, 0.62);
+  addDot(rightC, 8 + i, 0.62);
+  if (i % 3 === 0) addDot(33, 8 + i, 0.3);
+}
+
+// Right weighing pan (curved bowl at rows 18-20, cols 28..38)
+for (let c = 28; c <= 38; c++) addDot(c, 18, 0.95);
+for (let c = 29; c <= 37; c++) addDot(c, 19, 0.8);
+for (let c = 31; c <= 35; c++) addDot(c, 20, 0.55);
+
+// Subtle ambient matrix backdrop dots
+const bgDots: Array<[number, number]> = [];
+for (let r = 0; r <= 31; r += 2) {
+  for (let c = 0; c <= 40; c += 2) {
+    bgDots.push([c, r]);
+  }
+}
+---
+
+<svg
+  viewBox="0 0 410 320"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class="w-full h-auto max-w-[440px] mx-auto select-none"
+  role="img"
+  aria-label="Dot-matrix Scales of Justice illustration"
+>
+  {bgDots.map(([c, r]) => (
+    <rect
+      x={c * 10 + 3}
+      y={r * 10 + 3}
+      width="2.2"
+      height="2.2"
+      fill="white"
+      fill-opacity="0.11"
+    />
+  ))}
+  {pixels.map(([c, r, o], idx) => {
+    const enterDelay = Math.min(220 + (c + r) * 11, 950);
+    const shimmerDur = 3.8 + (idx % 5) * 0.7;
+    const shimmerDelay = 1.1 + ((c * 3 + r * 5) % 14) * 0.25;
+    return (
+      <rect
+        x={c * 10 + 1.5}
+        y={r * 10 + 1.5}
+        width="5.2"
+        height="5.2"
+        rx="0.6"
+        fill="white"
+        fill-opacity={o}
+        class="scale-pixel"
+        style={`--dot-delay: ${enterDelay}ms; --dot-base-opacity: ${o}; --shimmer-dur: ${shimmerDur}s; --shimmer-delay: ${shimmerDelay}s;`}
+      />
+    );
+  })}
+</svg>

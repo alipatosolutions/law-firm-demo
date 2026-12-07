@@ -1,0 +1,133 @@
+---
+import { teamMembers, practiceDesks } from '../data/firm';
+import PixelArrow from './PixelArrow.astro';
+---
+
+<section id="team" class="py-16 md:py-24 border-b border-border bg-canvas">
+  <div class="section-container">
+    <!-- Header -->
+    <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
+      <div>
+        <p class="eyebrow mb-3">07 • THE FOUNDING COUNSEL</p>
+        <h2 class="text-[32px] sm:text-[40px] lg:text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
+          Partners who pick<br />
+          up the phone.
+        </h2>
+      </div>
+      <a
+        href="#contact"
+        class="arrow-nudge self-start md:self-auto inline-flex items-center gap-2.5 bg-brand hover:bg-brand-hover text-white text-[13px] font-medium pl-4 pr-2.5 py-2.5 rounded-[5px] transition-all duration-200 active:scale-[0.98]"
+      >
+        <span>Speak with a founder</span>
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-white/15">
+          <PixelArrow size={12} color="#FFFFFF" />
+        </span>
+      </a>
+    </div>
+
+    <!-- Founding Partners Cards -->
+    <div class="grid md:grid-cols-2 gap-6">
+      {teamMembers.map((member, idx) => (
+        <article
+          data-reveal
+          style={`--reveal-delay: ${idx * 100}ms;`}
+          class="card-lift bg-white border border-border rounded-[8px] overflow-hidden grid sm:grid-cols-12 group hover:border-brand/40"
+        >
+          <!-- Portrait -->
+          <div class="sm:col-span-5 relative bg-[#2A3768] aspect-[4/4.6] sm:aspect-auto overflow-hidden">
+            <img
+              src={member.image}
+              alt={member.name}
+              class="w-full h-full object-cover object-top group-hover:scale-[1.035] transition-transform duration-700 ease-out"
+              loading="lazy"
+            />
+            <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-brand-navy/85 backdrop-blur-sm border border-white/20 px-2.5 py-1 rounded-[4px]">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-ice"></span>
+              <span class="font-mono text-[9px] tracking-widest uppercase text-white">CO-FOUNDER</span>
+            </div>
+          </div>
+
+          <!-- Bio & Practice Focus -->
+          <div class="sm:col-span-7 p-6 flex flex-col justify-between">
+            <div>
+              <p class="font-mono text-[10px] tracking-[0.12em] uppercase text-brand mb-2">
+                {member.specialty}
+              </p>
+              <h3 class="text-[21px] font-semibold tracking-[-0.025em] text-ink leading-snug">
+                {member.name}
+              </h3>
+              <p class="text-[13px] font-medium text-ink-secondary mt-0.5 mb-4">
+                {member.role}
+              </p>
+              <p class="text-[13.5px] leading-[1.58] text-ink-secondary mb-5">
+                {member.bio}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                {member.pillars.map((pillar) => (
+                  <span class="font-mono text-[10px] tracking-wide px-2 py-1 rounded-[4px] bg-canvas border border-border text-ink-secondary">
+                    {pillar}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-border flex items-center justify-between">
+              <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-muted">
+                BOSTON, MA
+              </span>
+              <button
+                type="button"
+                data-counsel-name={member.name}
+                class="consult-counsel-btn arrow-nudge inline-flex items-center gap-1.5 text-[12.5px] font-medium text-brand hover:text-brand-hover cursor-pointer transition-colors"
+              >
+                <span>Request consultation</span>
+                <PixelArrow size={11} color="#1842D6" />
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Supporting Practice Desks Strip -->
+    <div class="mt-6 grid md:grid-cols-2 gap-4">
+      {practiceDesks.map((desk, idx) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${120 + idx * 80}ms;`}
+          class="card-lift bg-surface border border-border hover:border-border-strong rounded-[8px] p-5 flex items-start justify-between gap-4"
+        >
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-brand block mb-1">
+              {desk.code} • SUPPORT TEAM
+            </span>
+            <h4 class="text-[16px] font-semibold text-ink tracking-[-0.015em]">{desk.name}</h4>
+            <p class="text-[13px] leading-[1.5] text-ink-secondary mt-1">{desk.focus}</p>
+          </div>
+          <a
+            href="#contact"
+            class="arrow-nudge shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-[4px] bg-white border border-border hover:border-brand/40 transition-colors"
+            aria-label={`Contact ${desk.name}`}
+          >
+            <PixelArrow size={11} color="#12141A" />
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.consult-counsel-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.counselName || '';
+      const msg = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+      if (msg) {
+        msg.value = `Hello ${name}, I would like to schedule a consultation regarding my legal matter.`;
+      }
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => msg?.focus(), 550);
+    });
+  });
+</script>
