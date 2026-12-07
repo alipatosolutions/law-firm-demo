@@ -6,52 +6,32 @@ import PixelArrow from './PixelArrow.astro';
 
 <section id="faq" class="py-16 md:py-24 border-b border-border bg-canvas">
   <div class="section-container">
-    <p data-reveal class="eyebrow mb-8">09 • QUESTIONS & OFFICE LOCATION</p>
+    <p data-reveal class="eyebrow mb-8">09 • FREQUENTLY ASKED QUESTIONS</p>
 
     <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <!-- Left Column: Blue-Topped Support & Boston Map Card -->
+      <!-- Left Column: Blue-Topped Support Card -->
       <div data-reveal style="--reveal-delay: 60ms;" class="lg:col-span-5 space-y-4">
         <div class="bg-white border border-border rounded-[8px] overflow-hidden shadow-xs">
           <!-- Royal Blue Header Strip -->
           <div class="bg-brand text-white p-5 relative overflow-hidden">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-brand-ice">
-                DOWNTOWN BOSTON, MA
+                DIRECT COUNSEL
               </span>
               <LogoPlaceholder variant="light" size="sm" />
             </div>
             <h3 class="text-[20px] font-medium tracking-[-0.02em] leading-snug">
-              Looking for our office or have a quick question?
+              Have a quick legal question?
             </h3>
             <p class="text-[13px] text-white/80 mt-1.5 leading-relaxed">
-              Visit us at {firm.address} or reach out directly during office hours.
+              Reach out directly by phone or email during consultation hours, or send us a brief below.
             </p>
-          </div>
-
-          <!-- Mockup Office Location Map -->
-          <div class="p-4 bg-canvas/60 border-b border-border">
-            <a
-              href={firm.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block rounded-[6px] overflow-hidden border border-border group relative"
-              title="Open Meridian Legal Partners in Google Maps"
-            >
-              <img
-                src="/images/mockup/office-map.jpg"
-                alt="Map showing Meridian Legal Partners office at 125 High Street, Suite 1400, Boston, MA"
-                class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
-              />
-              <span class="absolute bottom-2.5 right-2.5 font-mono text-[9.5px] tracking-wider uppercase bg-ink/85 text-white px-2.5 py-1 rounded-[4px] transition-transform duration-200 group-hover:-translate-y-0.5">
-                OPEN GOOGLE MAPS ↗
-              </span>
-            </a>
           </div>
 
           <!-- Direct Action Footer -->
           <div class="p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">OFFICE HOURS</p>
+              <p class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">CONSULTATION HOURS</p>
               <p class="text-[13px] font-medium text-ink mt-0.5">{firm.hours}</p>
             </div>
             <a

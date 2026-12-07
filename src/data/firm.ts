@@ -3,17 +3,11 @@ export const firm = {
   shortName: 'MLP',
   tagline: 'Clear Counsel.',
   subtitle: 'Corporate & Business Advisory • Real Estate Closings & Notarial Services',
-  heroEyebrow: 'BOSTON CORPORATE & REAL ESTATE COUNSEL',
+  heroEyebrow: 'CORPORATE & REAL ESTATE COUNSEL',
   heroHeadlineMain: 'Practical legal counsel,',
   heroHeadlineAccent: 'built for clarity.',
   heroDescription:
     'Meridian Legal Partners delivers clear, responsive guidance across business advisory, real estate closings, and notarial services — guided by Clarity, Loyalty, Execution, Accountability, and Results.',
-  address: '125 High Street, Suite 1400, Boston, MA 02110',
-  addressShort: '125 High Street, Suite 1400, Boston, MA',
-  cityRegion: 'Downtown Boston, MA',
-  zipCode: 'BOSTON 02110',
-  coordinates: '42.3554, -71.0531',
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=42.3554,-71.0531',
   phone: '+1 (617) 555-0194',
   phoneLocal: '(617) 555-0194',
   phoneHref: 'tel:+16175550194',
@@ -21,7 +15,7 @@ export const firm = {
   socialUrl: '#contact',
   messengerUrl: '#contact',
   whatsappUrl: '#contact',
-  hours: 'Mon – Fri, 9:00 AM – 5:30 PM EST',
+  hours: 'Mon – Fri, 9:00 AM – 5:30 PM',
   hoursNote: 'Saturday & Sunday: Closed (Urgent appointments by prior arrangement)',
   solveValues: [
     { letter: 'C', word: 'Clarity', desc: 'Plain-English legal explanations and transparent scope before you commit.' },
@@ -48,7 +42,7 @@ export const reviewTabs = [
     description:
       'Before you buy or sell real estate, we examine the title commitment, confirm record ownership, and verify municipal tax and lien clearances.',
     docRef: 'MLP-RE-2026 • REAL ESTATE DUE DILIGENCE',
-    docDate: 'SUFFOLK COUNTY REGISTRY CHECK',
+    docDate: 'TITLE & REGISTRY CHECK',
     docTitle: 'Property Acquisition & Title Review Memo',
     badge: 'VERIFIED BY SENIOR COUNSEL',
     clauses: [
@@ -110,7 +104,7 @@ export const reviewTabs = [
     description:
       'Notarization is more than just a stamp. It verifies signer identity, confirms willing execution, and ensures deeds and affidavits stand up to scrutiny.',
     docRef: 'MLP-NT-2026 • NOTARIAL EXECUTION',
-    docDate: '125 HIGH ST, SUITE 1400',
+    docDate: 'NOTARIAL & SEAL PROTOCOL',
     docTitle: 'Notarial Acknowledgment & Jurat Protocol',
     badge: 'COMMISSIONED NOTARY PUBLIC',
     clauses: [
@@ -140,7 +134,7 @@ export const metrics = [
   {
     label: 'MATTERS RESOLVED',
     value: '420+',
-    note: 'Real estate, corporate, and notarial matters handled across Greater Boston.',
+    note: 'Real estate, corporate, and notarial matters handled with senior partner oversight.',
   },
   {
     label: 'SAME-DAY RESPONSE',
@@ -202,7 +196,7 @@ export const practices = [
       'Acknowledgments for Deeds, Mortgages, Commercial Leases, and Trusts',
       'Jurats for Sworn Statements, Affidavits, and Certified Declarations',
       'Durable Powers of Attorney, Corporate Resolutions, and Incumbency Certificates',
-      'In-office execution and state apostille preparation at our High Street suite',
+      'In-person execution and state apostille preparation',
     ],
   },
   {
@@ -238,7 +232,7 @@ export const processSteps = [
     number: '1',
     title: 'You brief us',
     description:
-      'Share your matter by phone, email, or at our downtown Boston office. Send any contracts, title commitments, or documents that matter.',
+      'Share your matter by phone, email, or a scheduled consultation. Send any contracts, title commitments, or documents that matter.',
     footer: 'DAY 1 • INTAKE',
     highlighted: false,
   },
@@ -270,7 +264,7 @@ export const processSteps = [
 
 export const caseOutcomes = [
   {
-    tag: 'REAL ESTATE • BACK BAY, BOSTON',
+    tag: 'REAL ESTATE • RESIDENTIAL',
     metric: 'Clean Title Closing',
     summary: 'Flagged an unreleased prior equity lien and resolved municipal tax arrears before the buyer wired a $2.4M closing balance.',
     caption: 'PRE-CLOSING TITLE AUDIT • 5 DAYS',
@@ -279,7 +273,7 @@ export const caseOutcomes = [
   {
     tag: 'CORPORATE ADVISORY',
     metric: 'Zero Compliance Penalties',
-    summary: 'Restructured vendor agreements, retail lease terms, and state corporate filings for a multi-location New England hospitality group.',
+    summary: 'Restructured vendor agreements, retail lease terms, and corporate filings for a multi-unit hospitality group.',
     caption: 'OUTSIDE COUNSEL RETAINER • ONGOING',
     image: '/images/mockup/outcome-corporate.jpg',
   },
@@ -298,10 +292,10 @@ export const testimonials = [
     index: '01',
     category: 'REAL ESTATE & CLOSINGS',
     quote:
-      'Before we closed on our Back Bay townhouse, the team audited the title commitment, verified the HOA disclosures, and caught an unreleased contractor lien that would have delayed our transfer.',
+      'Before we closed on our townhouse, the team audited the title commitment, verified the HOA disclosures, and caught an unreleased contractor lien that would have delayed our transfer.',
     highlight: 'Arthur walked us through every line of the closing packet before we signed.',
     author: 'David & Claire Thornton',
-    role: 'Homebuyers • Back Bay, Boston',
+    role: 'Homebuyers • Residential Closing',
     initials: 'DT',
   },
   {
@@ -353,7 +347,7 @@ export const practiceDesks = [
   {
     code: 'DESK 01',
     name: 'Real Estate & Title Desk',
-    focus: 'County Registry of Deeds searches, Municipal Lien Certificates, P&S agreements, and closings across Greater Boston.',
+    focus: 'County Registry of Deeds searches, Municipal Lien Certificates, P&S agreements, and residential & commercial closings.',
   },
   {
     code: 'DESK 02',
@@ -407,7 +401,7 @@ export const faqs = [
   {
     question: 'How do I book an initial legal consultation?',
     answer:
-      'You can submit the consultation form below, call us directly at (617) 555-0194, or email hello@example-legal.com. We respond within one business day and can meet in person at our downtown Boston office or via video conference.',
+      'You can submit the consultation form below, call us directly at (617) 555-0194, or email hello@example-legal.com. We respond within one business day and can meet by appointment or via video conference.',
   },
   {
     question: 'What documents do I need to bring for notarization?',
@@ -430,8 +424,8 @@ export const faqs = [
       'Strictly yes. All consultations, documents, and inquiries shared with our attorneys are treated with full confidentiality in accordance with applicable bar ethics rules and attorney-client privilege.',
   },
   {
-    question: 'Where is your office located and what are your hours?',
+    question: 'What are your consultation hours?',
     answer:
-      'We are located at 125 High Street, Suite 1400, Boston, MA 02110 in the Financial District (steps from South Station and the Harborwalk). Our office is open Monday through Friday, 9:00 AM to 5:30 PM EST.',
+      'Our team is available Monday through Friday, 9:00 AM to 5:30 PM. Urgent appointments can also be arranged on weekends by prior request.',
   },
 ];

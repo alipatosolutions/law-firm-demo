@@ -9,7 +9,6 @@ import PixelArrow from './PixelArrow.astro';
     <div data-reveal class="grid lg:grid-cols-12 gap-6 mb-10 md:mb-12 items-start">
       <div class="lg:col-span-3">
         <p class="eyebrow">02 • THE FIRM</p>
-        <p class="font-mono text-[11px] text-ink-muted mt-1">DOWNTOWN BOSTON, MA</p>
       </div>
       <div class="lg:col-span-9">
         <h2 class="text-[28px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.12] tracking-[-0.03em] text-ink">
@@ -27,17 +26,17 @@ import PixelArrow from './PixelArrow.astro';
       <div data-reveal="scale" style="--reveal-delay: 60ms;" class="lg:col-span-8 relative rounded-[8px] overflow-hidden border border-border bg-surface group min-h-[300px]">
         <img
           src="/images/mockup/office-editorial.jpg"
-          alt="Meridian Legal Partners conference room overlooking downtown Boston"
+          alt="Meridian Legal Partners conference room"
           class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
           loading="lazy"
         />
         <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent p-5 flex flex-wrap items-end justify-between gap-2">
           <div>
             <p class="font-mono text-[10px] tracking-widest uppercase text-white/75">
-              MERIDIAN LEGAL PARTNERS • BOSTON, MA
+              MERIDIAN LEGAL PARTNERS
             </p>
             <p class="text-[14px] text-white font-medium mt-0.5">
-              {firm.addressShort}
+              {firm.subtitle}
             </p>
           </div>
           <span class="font-mono text-[10px] tracking-widest uppercase bg-white/15 backdrop-blur-sm border border-white/25 text-white px-2.5 py-1 rounded-[4px]">
@@ -96,7 +95,7 @@ import PixelArrow from './PixelArrow.astro';
     <!-- Trusted By / Client Sectors 2x4 Grid (Matches Reference Logo Grid) -->
     <div data-reveal style="--reveal-delay: 100ms;" class="mt-14 md:mt-16">
       <p class="text-center text-[14px] text-ink-secondary mb-6">
-        Serving <strong class="font-semibold text-ink">individuals, businesses, and property owners</strong> across Greater Boston.
+        Serving <strong class="font-semibold text-ink">individuals, businesses, and property owners</strong> at every stage.
       </p>
       <div class="grid grid-cols-2 md:grid-cols-4 border border-border rounded-[8px] overflow-hidden bg-white">
         {sectors.map((sector, idx) => (

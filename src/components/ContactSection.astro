@@ -36,15 +36,8 @@ import PixelArrow from './PixelArrow.astro';
               </a>
             </div>
             <div class="flex items-center justify-between gap-2 border-t border-border pt-2.5">
-              <span class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">OFFICE</span>
-              <a
-                href={firm.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-medium text-brand hover:underline"
-              >
-                {firm.cityRegion} ↗
-              </a>
+              <span class="font-mono text-[10px] tracking-widest uppercase text-ink-muted">HOURS</span>
+              <span class="font-medium text-ink">{firm.hours}</span>
             </div>
           </div>
 
@@ -52,7 +45,7 @@ import PixelArrow from './PixelArrow.astro';
           <div class="divide-y divide-border border-y border-border">
             <div class="py-3 flex items-center gap-3 text-[13px] text-ink-secondary">
               <span class="w-5 h-5 rounded-[3px] bg-surface border border-border inline-flex items-center justify-center font-mono text-[10px] text-brand font-semibold">01</span>
-              <span>Reviewed directly by Senior Partners in Boston</span>
+              <span>Reviewed directly by Senior Partners</span>
             </div>
             <div class="py-3 flex items-center gap-3 text-[13px] text-ink-secondary">
               <span class="w-5 h-5 rounded-[3px] bg-surface border border-border inline-flex items-center justify-center font-mono text-[10px] text-brand font-semibold">02</span>
@@ -178,7 +171,7 @@ import PixelArrow from './PixelArrow.astro';
               href={firm.phoneHref}
               class="inline-flex items-center gap-2 bg-white border border-border text-ink text-[12px] font-medium px-3.5 py-2 rounded-[4px] hover:border-brand/40 transition-colors"
             >
-              Call Office ({firm.phoneLocal})
+              Call Us ({firm.phoneLocal})
             </a>
           </div>
         </div>

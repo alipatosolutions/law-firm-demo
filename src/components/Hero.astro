@@ -82,7 +82,7 @@ import PixelArrow from './PixelArrow.astro';
         >
           <span class="inline-flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 bg-emerald-300 rounded-full status-pulse"></span>
-            DOWNTOWN BOSTON, MA
+            ACCEPTING NEW MATTERS
           </span>
           <a href={firm.phoneHref} class="hover:text-white transition-colors">
             TEL: {firm.phoneLocal}
@@ -100,7 +100,7 @@ import PixelArrow from './PixelArrow.astro';
           <!-- Subtle corner crosshairs -->
           <div class="flex items-center justify-between mb-4 font-mono text-[10px] tracking-[0.14em] text-white/55 uppercase">
             <LogoPlaceholder variant="light" size="sm" />
-            <span>{firm.zipCode}</span>
+            <span>{firm.shortName} • COUNSEL</span>
           </div>
 
           <DotScalesArt />
@@ -121,9 +121,6 @@ import PixelArrow from './PixelArrow.astro';
             </div>
             <p class="text-[12px] text-white/90 leading-snug font-medium">
               Clarity · Loyalty · Execution · Accountability · Results
-            </p>
-            <p class="mt-1.5 font-mono text-[10px] text-white/60">
-              {firm.addressShort}
             </p>
           </div>
         </div>
