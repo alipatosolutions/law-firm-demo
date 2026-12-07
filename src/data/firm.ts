@@ -1,13 +1,13 @@
 export const firm = {
-  name: 'Meridian Legal Partners',
-  shortName: 'MLP',
+  name: 'Your Business Name',
+  shortName: 'YBN',
   tagline: 'Clear Counsel.',
   subtitle: 'Corporate & Business Advisory • Real Estate Closings & Notarial Services',
   heroEyebrow: 'CORPORATE & REAL ESTATE COUNSEL',
   heroHeadlineMain: 'Practical legal counsel,',
   heroHeadlineAccent: 'built for clarity.',
   heroDescription:
-    'Meridian Legal Partners delivers clear, responsive guidance across business advisory, real estate closings, and notarial services — guided by Clarity, Loyalty, Execution, Accountability, and Results.',
+    'Your Business Name delivers clear, responsive guidance across business advisory, real estate closings, and notarial services — guided by Clarity, Loyalty, Execution, Accountability, and Results.',
   phone: '+1 (617) 555-0194',
   phoneLocal: '(617) 555-0194',
   phoneHref: 'tel:+16175550194',
@@ -41,7 +41,7 @@ export const reviewTabs = [
     title: 'Checks every title & deed',
     description:
       'Before you buy or sell real estate, we examine the title commitment, confirm record ownership, and verify municipal tax and lien clearances.',
-    docRef: 'MLP-RE-2026 • REAL ESTATE DUE DILIGENCE',
+    docRef: 'YBN-RE-2026 • REAL ESTATE DUE DILIGENCE',
     docDate: 'TITLE & REGISTRY CHECK',
     docTitle: 'Property Acquisition & Title Review Memo',
     badge: 'VERIFIED BY SENIOR COUNSEL',
@@ -72,7 +72,7 @@ export const reviewTabs = [
     title: 'Flags risks before they cost you',
     description:
       'For any growing company, most legal problems are easier to prevent than to fix. We review commercial agreements, corporate filings, and regulatory compliance.',
-    docRef: 'MLP-BC-2026 • BUSINESS & CONTRACT REVIEW',
+    docRef: 'YBN-BC-2026 • BUSINESS & CONTRACT REVIEW',
     docDate: 'COMMERCIAL ADVISORY',
     docTitle: 'Master Service & Supply Agreement Review',
     badge: '3 RISK CLAUSES REVISED',
@@ -103,7 +103,7 @@ export const reviewTabs = [
     title: 'A lawyer signs, seals & protects it',
     description:
       'Notarization is more than just a stamp. It verifies signer identity, confirms willing execution, and ensures deeds and affidavits stand up to scrutiny.',
-    docRef: 'MLP-NT-2026 • NOTARIAL EXECUTION',
+    docRef: 'YBN-NT-2026 • NOTARIAL EXECUTION',
     docDate: 'NOTARIAL & SEAL PROTOCOL',
     docTitle: 'Notarial Acknowledgment & Jurat Protocol',
     badge: 'COMMISSIONED NOTARY PUBLIC',

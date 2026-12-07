@@ -151,7 +151,7 @@ import PixelArrow from './PixelArrow.astro';
         <!-- Confirmation State -->
         <div id="consultation-success" class="hidden mt-5 p-5 rounded-[6px] bg-brand-tint border border-brand/25">
           <p class="font-mono text-[10px] tracking-widest uppercase text-brand font-semibold mb-1">
-            INQUIRY PREPARED • MERIDIAN LEGAL PARTNERS
+            INQUIRY PREPARED • YOUR BUSINESS NAME
           </p>
           <p class="text-[14px] font-medium text-ink">
             Thank you, <span id="confirm-name">client</span>. Your consultation brief has been logged for review by a Senior Partner.
@@ -196,7 +196,7 @@ import PixelArrow from './PixelArrow.astro';
 
     if (confirmName) confirmName.textContent = name || 'there';
 
-    const subject = encodeURIComponent(`[MLP Consultation] ${practice} — ${name}`);
+    const subject = encodeURIComponent(`[Your Business Name Consultation] ${practice} — ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nContact: ${contact}\nPractice Area: ${practice}\n\nLegal Concern:\n${message}`
     );
